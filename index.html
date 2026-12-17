@@ -1,0 +1,1874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMBER | Linux Intelligence</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #11100F;
+    --sidebar: #171513;
+    --surface: #201C19;
+    --surface2: #29221E;
+    --border: #3A3029;
+    --amber: #FFAA33;
+    --amber-light: #FFC46B;
+    --crimson: #E45B52;
+    --green: #D6B56D;
+    --text: #F5F0EA;
+    --muted: #A99B8E;
+    --radius: 16px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* LAYOUT */
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+    padding: 28px 18px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+.main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 30px 38px;
+    max-width: 1800px;
+}
+
+/* BRAND */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 10px;
+    margin-bottom: 42px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, #FFAA33, #E45B52);
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    color: #17100B;
+    font-size: 23px;
+    font-weight: 900;
+    box-shadow: 0 5px 22px #ff983333;
+}
+
+.brand-name {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.brand-sub {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 3px;
+}
+
+/* NAVIGATION */
+
+.nav-label {
+    color: #75685E;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 0 12px;
+    margin-bottom: 12px;
+}
+
+.nav-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    margin-bottom: 6px;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    text-align: left;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.nav-item:hover {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.nav-item.active {
+    color: var(--amber);
+    background: #FFAA3314;
+    border-color: #FFAA3325;
+}
+
+.nav-icon {
+    font-size: 17px;
+    width: 22px;
+    text-align: center;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 15px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.sidebar-bottom small {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.sidebar-bottom p {
+    margin-top: 7px;
+    font-size: 12px;
+    color: var(--amber-light);
+}
+
+/* HEADER */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    gap: 15px;
+}
+
+.breadcrumb {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.page-title {
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -.7px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 10px 13px;
+    border-radius: 30px;
+}
+
+.connection-dot {
+    height: 7px;
+    width: 7px;
+    border-radius: 50%;
+    background: var(--green);
+}
+
+.refresh-btn {
+    background: var(--amber);
+    color: #21160B;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.refresh-btn:hover {
+    background: var(--amber-light);
+    transform: translateY(-2px);
+}
+
+/* SECTIONS */
+
+.section {
+    display: none;
+    animation: appear .35s ease;
+}
+
+.section.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* CARDS */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 21px;
+    transition: .25s;
+}
+
+.card:hover {
+    border-color: #FFAA3355;
+    transform: translateY(-3px);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+.card-label {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: .7px;
+}
+
+.card-icon {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.icon-amber {
+    background: #FFAA3318;
+    color: var(--amber);
+}
+
+.icon-red {
+    background: #E45B5218;
+    color: var(--crimson);
+}
+
+.icon-green {
+    background: #D6B56D18;
+    color: var(--green);
+}
+
+.card-value {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -.7px;
+}
+
+.card-description {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 8px;
+}
+
+/* PANELS */
+
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.panel-header h3 {
+    font-size: 15px;
+}
+
+.panel-header p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* OVERVIEW */
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 18px;
+}
+
+.storage-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.donut {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: conic-gradient(var(--amber) 0%, var(--surface2) 0%);
+    position: relative;
+    flex-shrink: 0;
+    transition: background 1s;
+}
+
+.donut::before {
+    content: "";
+    position: absolute;
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    background: var(--surface);
+}
+
+.donut-content {
+    position: relative;
+    text-align: center;
+    z-index: 1;
+}
+
+.donut-content strong {
+    display: block;
+    font-size: 32px;
+}
+
+.donut-content span {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.legend {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+}
+
+.legend-item small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.legend-item strong {
+    font-size: 14px;
+}
+
+.activity-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: var(--surface2);
+    border-radius: 10px;
+}
+
+.summary-row span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.summary-row strong {
+    font-size: 15px;
+}
+
+/* STORAGE */
+
+.storage-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.storage-stat {
+    padding: 17px;
+    border-bottom: 1px solid var(--border);
+}
+
+.storage-stat:last-child {
+    border-bottom: none;
+}
+
+.storage-stat span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.storage-stat strong {
+    display: block;
+    font-size: 22px;
+    margin-top: 7px;
+}
+
+.progress-track {
+    height: 9px;
+    background: var(--surface2);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 18px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--amber), var(--crimson));
+    border-radius: 20px;
+    transition: width .8s;
+}
+
+/* DIRECTORY */
+
+.path-input {
+    width: 100%;
+    padding: 14px 16px;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    outline: none;
+    font-size: 12px;
+    margin-bottom: 13px;
+}
+
+.path-input:focus {
+    border-color: var(--amber);
+}
+
+.primary-btn {
+    background: var(--amber);
+    color: #21160B;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.primary-btn:hover {
+    background: var(--amber-light);
+}
+
+.output-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+    min-height: 150px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: #D7C5B3;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.directory-result {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--amber);
+    margin-bottom: 10px;
+}
+
+/* ACTIVITY */
+
+.activity-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.activity-card {
+    padding: 17px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+}
+
+.activity-card small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.activity-card strong {
+    display: block;
+    font-size: 25px;
+    margin-top: 9px;
+}
+
+.activity-card.created strong {
+    color: var(--green);
+}
+
+.activity-card.modified strong {
+    color: var(--amber);
+}
+
+.activity-card.deleted strong {
+    color: var(--crimson);
+}
+
+.activity-card.opened strong {
+    color: var(--amber-light);
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 19px;
+}
+
+.filter-input, .filter-select {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 11px 13px;
+    border-radius: 9px;
+    outline: none;
+    font-size: 11px;
+}
+
+.filter-input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.filter-select {
+    min-width: 135px;
+}
+
+.export-btn {
+    background: #FFAA3317;
+    color: var(--amber);
+    border: 1px solid #FFAA3340;
+    padding: 10px 16px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.export-btn:hover {
+    background: #FFAA3328;
+}
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.activity-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    transition: .2s;
+}
+
+.activity-row:hover {
+    border-color: #FFAA3355;
+}
+
+.event-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.event-created {
+    background: #D6B56D18;
+    color: var(--green);
+}
+
+.event-modified {
+    background: #FFAA3318;
+    color: var(--amber);
+}
+
+.event-deleted {
+    background: #E45B5218;
+    color: var(--crimson);
+}
+
+.event-opened {
+    background: #FFC46B18;
+    color: var(--amber-light);
+}
+
+.event-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.event-name {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.event-path {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.event-time {
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    white-space: nowrap;
+}
+
+.empty-state {
+    color: var(--muted);
+    text-align: center;
+    padding: 35px 10px;
+    font-size: 12px;
+}
+
+/* FOOTER */
+
+.footer {
+    color: #71655B;
+    font-size: 10px;
+    text-align: center;
+    padding: 28px 0 10px;
+    letter-spacing: 1px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px) {
+    .grid, .activity-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .overview-grid, .storage-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .main {
+        padding: 25px;
+    }
+}
+
+@media(max-width:750px) {
+    .sidebar {
+        width: 65px;
+        padding: 20px 8px;
+    }
+
+    .brand {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .brand-name, .brand-sub, .nav-label,
+    .nav-item span:last-child, .sidebar-bottom {
+        display: none;
+    }
+
+    .nav-item {
+        justify-content: center;
+        padding: 13px 5px;
+    }
+
+    .main {
+        margin-left: 65px;
+        width: calc(100% - 65px);
+        padding: 20px 14px;
+    }
+
+    .page-title {
+        font-size: 21px;
+    }
+
+    .connection {
+        display: none;
+    }
+
+    .grid, .activity-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .card-value {
+        font-size: 20px;
+    }
+
+    .event-time {
+        display: none;
+    }
+}
+
+@media(max-width:420px) {
+    .grid, .activity-cards {
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .refresh-btn {
+        padding: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">E</div>
+        <div>
+            <div class="brand-name">EMBER</div>
+            <div class="brand-sub">LINUX INTELLIGENCE</div>
+        </div>
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <button class="nav-item active" data-section="overview">
+        <span class="nav-icon">◈</span>
+        <span>Overview</span>
+    </button>
+
+    <button class="nav-item" data-section="storage">
+        <span class="nav-icon">▤</span>
+        <span>Storage Analysis</span>
+    </button>
+
+    <button class="nav-item" data-section="directory">
+        <span class="nav-icon">▣</span>
+        <span>Directory Analysis</span>
+    </button>
+
+    <button class="nav-item" data-section="activity">
+        <span class="nav-icon">⌁</span>
+        <span>Activity Logs</span>
+    </button>
+
+    <div class="sidebar-bottom">
+        <small>PROJECT STATUS</small>
+        <p>EMBER · v1.0</p>
+    </div>
+
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+<header class="topbar">
+
+    <div>
+        <div class="breadcrumb">EMBER / <span id="breadcrumb">Overview</span></div>
+        <h1 class="page-title" id="pageTitle">System Overview</h1>
+    </div>
+
+    <div class="top-actions">
+        <div class="connection">
+            <span class="connection-dot" id="connectionDot"></span>
+            <span id="connectionText">Connecting...</span>
+        </div>
+
+        <button class="refresh-btn" onclick="refreshAll()">
+            ↻ Refresh
+        </button>
+    </div>
+
+</header>
+
+
+<!-- OVERVIEW -->
+
+<section class="section active" id="overview">
+
+    <div class="section-heading">
+        <h2>System Overview</h2>
+        <p>Your Linux storage and file activity at a glance.</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="card-top">
+                <span class="card-label">TOTAL STORAGE</span>
+                <span class="card-icon icon-amber">▤</span>
+            </div>
+            <div class="card-value" id="totalStorage">--</div>
+            <div class="card-description">Filesystem capacity</div>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <span class="card-label">USED STORAGE</span>
+                <span class="card-icon icon-red">◈</span>
+            </div>
+            <div class="card-value" id="usedStorage">--</div>
+            <div class="card-description">Currently occupied</div>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <span class="card-label">AVAILABLE STORAGE</span>
+                <span class="card-icon icon-green">◉</span>
+            </div>
+            <div class="card-value" id="availableStorage">--</div>
+            <div class="card-description">Available to users</div>
+        </div>
+
+        <div class="card">
+            <div class="card-top">
+                <span class="card-label">DISK UTILIZATION</span>
+                <span class="card-icon icon-amber">%</span>
+            </div>
+            <div class="card-value" id="usagePercent">--</div>
+            <div class="card-description">Current usage percentage</div>
+        </div>
+
+    </div>
+
+
+    <div class="overview-grid">
+
+        <div class="panel">
+
+            <div class="panel-header">
+                <div>
+                    <h3>Storage Distribution</h3>
+                    <p>Current filesystem utilization</p>
+                </div>
+            </div>
+
+            <div class="storage-content">
+
+                <div class="donut" id="mainDonut">
+                    <div class="donut-content">
+                        <strong id="donutPercent">--</strong>
+                        <span>USED SPACE</span>
+                    </div>
+                </div>
+
+                <div class="legend">
+
+                    <div class="legend-item">
+                        <span class="legend-dot" style="background:#FFAA33"></span>
+                        <div>
+                            <small>Used storage</small>
+                            <strong id="legendUsed">--</strong>
+                        </div>
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-dot" style="background:#3A3029"></span>
+                        <div>
+                            <small>Available storage</small>
+                            <strong id="legendAvailable">--</strong>
+                        </div>
+                    </div>
+
+                    <div class="legend-item">
+                        <span class="legend-dot" style="background:#E45B52"></span>
+                        <div>
+                            <small>Total storage</small>
+                            <strong id="legendTotal">--</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+
+        <div class="panel">
+
+            <div class="panel-header">
+                <div>
+                    <h3>Activity Summary</h3>
+                    <p>Events in the latest retrieved log records</p>
+                </div>
+            </div>
+
+            <div class="activity-summary">
+
+                <div class="summary-row">
+                    <span>Files Created</span>
+                    <strong id="overviewCreated">0</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Files Modified</span>
+                    <strong id="overviewModified">0</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Files Deleted</span>
+                    <strong id="overviewDeleted">0</strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Files Opened</span>
+                    <strong id="overviewOpened">0</strong>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>Recent File Activity</h3>
+                <p>Latest detected file operations</p>
+            </div>
+
+            <button class="export-btn" onclick="showSection('activity')">
+                View All →
+            </button>
+        </div>
+
+        <div class="activity-list" id="recentActivity">
+            <div class="empty-state">Loading activity...</div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STORAGE -->
+
+<section class="section" id="storage">
+
+    <div class="section-heading">
+        <h2>Storage Analysis</h2>
+        <p>Detailed information about your Linux filesystem.</p>
+    </div>
+
+    <div class="storage-layout">
+
+        <div class="panel">
+
+            <div class="panel-header">
+                <div>
+                    <h3>Storage Utilization</h3>
+                    <p>Used versus available capacity</p>
+                </div>
+            </div>
+
+            <div class="storage-content">
+
+                <div class="donut" id="storageDonut">
+                    <div class="donut-content">
+                        <strong id="storageDonutPercent">--</strong>
+                        <span>USED SPACE</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill" id="storageProgress"></div>
+            </div>
+
+        </div>
+
+
+        <div class="panel">
+
+            <div class="panel-header">
+                <div>
+                    <h3>Storage Details</h3>
+                    <p>Filesystem capacity information</p>
+                </div>
+            </div>
+
+            <div class="storage-stat">
+                <span>Total Storage</span>
+                <strong id="detailTotal">--</strong>
+            </div>
+
+            <div class="storage-stat">
+                <span>Used Storage</span>
+                <strong id="detailUsed">--</strong>
+            </div>
+
+            <div class="storage-stat">
+                <span>Available Storage</span>
+                <strong id="detailAvailable">--</strong>
+            </div>
+
+            <div class="storage-stat">
+                <span>Usage Percentage</span>
+                <strong id="detailPercent">--</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="panel">
+        <div class="panel-header">
+            <div>
+                <h3>Storage Advisory</h3>
+                <p>Based on current filesystem utilization</p>
+            </div>
+        </div>
+
+        <div id="storageAdvisory" class="summary-row">
+            <span>Waiting for storage information...</span>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- DIRECTORY -->
+
+<section class="section" id="directory">
+
+    <div class="section-heading">
+        <h2>Directory Analysis</h2>
+        <p>Analyze folder sizes and identify large files.</p>
+    </div>
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>Analyze a Directory</h3>
+                <p>Enter an absolute Linux directory path.</p>
+            </div>
+            <span class="card-icon icon-amber">▣</span>
+        </div>
+
+        <form id="folderForm">
+
+            <input
+                type="text"
+                id="folderPath"
+                class="path-input"
+                placeholder="/home/username/Documents"
+                required
+            >
+
+            <button class="primary-btn" type="submit">
+                Analyze Directory →
+            </button>
+
+        </form>
+
+        <div class="output-box" id="folderOutput">
+Waiting for directory analysis...
+
+Enter a folder path above to begin.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ACTIVITY -->
+
+<section class="section" id="activity">
+
+    <div class="section-heading">
+        <h2>File Activity Monitoring</h2>
+        <p>Explore timestamped file operations detected by EMBER.</p>
+    </div>
+
+
+    <div class="activity-cards">
+
+        <div class="activity-card created">
+            <small>FILES CREATED</small>
+            <strong id="countCreated">0</strong>
+        </div>
+
+        <div class="activity-card modified">
+            <small>FILES MODIFIED</small>
+            <strong id="countModified">0</strong>
+        </div>
+
+        <div class="activity-card deleted">
+            <small>FILES DELETED</small>
+            <strong id="countDeleted">0</strong>
+        </div>
+
+        <div class="activity-card opened">
+            <small>FILES OPENED</small>
+            <strong id="countOpened">0</strong>
+        </div>
+
+    </div>
+
+
+    <div class="panel">
+
+        <div class="panel-header">
+            <div>
+                <h3>Activity Explorer</h3>
+                <p>Search, filter and export detected events.</p>
+            </div>
+
+            <button class="export-btn" onclick="exportCSV()">
+                ↓ Export CSV
+            </button>
+        </div>
+
+
+        <div class="filters">
+
+            <input
+                type="text"
+                class="filter-input"
+                id="searchInput"
+                placeholder="Search filename, path or timestamp..."
+            >
+
+            <select class="filter-select" id="eventFilter">
+                <option value="ALL">All Events</option>
+                <option value="CREATED">Created</option>
+                <option value="MODIFIED">Modified</option>
+                <option value="DELETED">Deleted</option>
+                <option value="OPENED">Opened</option>
+            </select>
+
+        </div>
+
+
+        <div class="activity-list" id="activityList">
+            <div class="empty-state">Loading activity records...</div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer class="footer">
+    EMBER · LINUX STORAGE & ACTIVITY INTELLIGENCE · VERSION 1.0
+</footer>
+
+</main>
+</div>
+
+
+<script>
+
+/* GLOBAL DATA */
+
+let allLogs = [];
+
+let diskData = {
+    total: 0,
+    used: 0,
+    available: 0,
+    percent: 0
+};
+
+
+/* NAVIGATION */
+
+const titles = {
+    overview: "System Overview",
+    storage: "Storage Analysis",
+    directory: "Directory Analysis",
+    activity: "Activity Monitoring"
+};
+
+function showSection(name) {
+
+    document.querySelectorAll(".section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(name).classList.add("active");
+
+    document.querySelectorAll(".nav-item").forEach(button => {
+        button.classList.toggle(
+            "active",
+            button.dataset.section === name
+        );
+    });
+
+    document.getElementById("pageTitle").textContent = titles[name];
+
+    document.getElementById("breadcrumb").textContent = titles[name];
+
+}
+
+document.querySelectorAll(".nav-item").forEach(button => {
+
+    button.addEventListener("click", () => {
+        showSection(button.dataset.section);
+    });
+
+});
+
+
+/* API CONNECTION */
+
+async function apiRequest(url, options = {}) {
+
+    const response = await fetch(url, options);
+
+    if (!response.ok) {
+        throw new Error("Server returned HTTP " + response.status);
+    }
+
+    return await response.json();
+
+}
+
+
+/* CONNECTION INDICATOR */
+
+function setConnection(connected) {
+
+    const dot = document.getElementById("connectionDot");
+    const text = document.getElementById("connectionText");
+
+    if (connected) {
+        dot.style.background = "#D6B56D";
+        text.textContent = "API Connected";
+    } else {
+        dot.style.background = "#E45B52";
+        text.textContent = "API Disconnected";
+    }
+
+}
+
+
+/* DISK ANALYSIS */
+
+async function loadDisk() {
+
+    try {
+
+        const data = await apiRequest("/api/disk");
+
+        const output = data.output || "";
+
+        function extract(label) {
+
+            const regex = new RegExp(
+                label + "\\s*:\\s*([0-9.]+)",
+                "i"
+            );
+
+            const match = output.match(regex);
+
+            return match ? parseFloat(match[1]) : 0;
+
+        }
+
+        diskData.total = extract("Total Storage");
+        diskData.used = extract("Used Storage");
+        diskData.available = extract("Available Storage");
+        diskData.percent = extract("Usage Percentage");
+
+        updateDiskUI();
+
+        setConnection(true);
+
+    } catch(error) {
+
+        console.error("Disk API error:", error);
+
+        setConnection(false);
+
+    }
+
+}
+
+
+/* UPDATE STORAGE UI */
+
+function updateDiskUI() {
+
+    const d = diskData;
+
+    document.getElementById("totalStorage").textContent =
+        d.total.toFixed(2) + " GB";
+
+    document.getElementById("usedStorage").textContent =
+        d.used.toFixed(2) + " GB";
+
+    document.getElementById("availableStorage").textContent =
+        d.available.toFixed(2) + " GB";
+
+    document.getElementById("usagePercent").textContent =
+        d.percent.toFixed(2) + "%";
+
+
+    document.getElementById("legendUsed").textContent =
+        d.used.toFixed(2) + " GB";
+
+    document.getElementById("legendAvailable").textContent =
+        d.available.toFixed(2) + " GB";
+
+    document.getElementById("legendTotal").textContent =
+        d.total.toFixed(2) + " GB";
+
+
+    document.getElementById("donutPercent").textContent =
+        d.percent.toFixed(1) + "%";
+
+    document.getElementById("storageDonutPercent").textContent =
+        d.percent.toFixed(1) + "%";
+
+
+    document.getElementById("detailTotal").textContent =
+        d.total.toFixed(2) + " GB";
+
+    document.getElementById("detailUsed").textContent =
+        d.used.toFixed(2) + " GB";
+
+    document.getElementById("detailAvailable").textContent =
+        d.available.toFixed(2) + " GB";
+
+    document.getElementById("detailPercent").textContent =
+        d.percent.toFixed(2) + "%";
+
+
+    const percentage = Math.max(0, Math.min(100, d.percent));
+
+    const gradient =
+        `conic-gradient(#FFAA33 0% ${percentage}%, #3A3029 ${percentage}% 100%)`;
+
+    document.getElementById("mainDonut").style.background = gradient;
+
+    document.getElementById("storageDonut").style.background = gradient;
+
+    document.getElementById("storageProgress").style.width =
+        percentage + "%";
+
+
+    const advisory = document.getElementById("storageAdvisory");
+
+    if (percentage >= 80) {
+
+        advisory.innerHTML =
+            "<span>⚠ Storage usage is high. Consider freeing up disk space.</span>";
+
+    } else {
+
+        advisory.innerHTML =
+            "<span>✓ Storage usage is within the configured 80% advisory threshold.</span>";
+
+    }
+
+}
+
+
+/* DIRECTORY ANALYSIS */
+
+document.getElementById("folderForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        const path = document.getElementById("folderPath").value.trim();
+
+        const output = document.getElementById("folderOutput");
+
+        if (!path) {
+            output.textContent = "Please enter a folder path.";
+            return;
+        }
+
+        output.textContent = "Analyzing directory...\nPlease wait.";
+
+        try {
+
+            const url = "/api/folder?path=" + encodeURIComponent(path);
+
+            const data = await apiRequest(url);
+
+            output.textContent = data.output || "No output received.";
+
+        } catch(error) {
+
+            output.textContent =
+                "Directory analysis failed.\n\n" + error.message;
+
+        }
+
+    }
+);
+
+
+/* LOG PARSING */
+
+function parseLogs(output) {
+
+    if (!output) {
+        return [];
+    }
+
+    return output.split("\n")
+        .filter(line => line.trim())
+        .map(line => {
+
+            const parts = line.split(" | ");
+
+            if (parts.length < 3) {
+                return null;
+            }
+
+            return {
+                time: parts[0].trim(),
+                event: parts[1].trim(),
+                path: parts.slice(2).join(" | ").trim()
+            };
+
+        })
+        .filter(Boolean);
+
+}
+
+
+/* ACTIVITY LOADING */
+
+async function loadLogs() {
+
+    try {
+
+        const data = await apiRequest("/api/logs");
+
+        allLogs = parseLogs(data.output || "");
+
+        updateActivity();
+
+        setConnection(true);
+
+    } catch(error) {
+
+        console.error("Log API error:", error);
+
+        setConnection(false);
+
+    }
+
+}
+
+
+/* EVENT TYPE */
+
+function eventType(event) {
+
+    const value = event.toUpperCase();
+
+    if (value.includes("CREATED") || value.includes("CREATE")) {
+        return "CREATED";
+    }
+
+    if (value.includes("MODIFIED") || value.includes("MODIFY")) {
+        return "MODIFIED";
+    }
+
+    if (value.includes("DELETED") || value.includes("DELETE")) {
+        return "DELETED";
+    }
+
+    if (value.includes("OPENED") || value.includes("OPEN")) {
+        return "OPENED";
+    }
+
+    return "OTHER";
+
+}
+
+
+/* EVENT ICON */
+
+function eventIcon(type) {
+
+    const icons = {
+        CREATED: "+",
+        MODIFIED: "✎",
+        DELETED: "×",
+        OPENED: "↗",
+        OTHER: "•"
+    };
+
+    return icons[type] || "•";
+
+}
+
+
+/* UPDATE COUNTERS */
+
+function updateActivity() {
+
+    const counts = {
+        CREATED: 0,
+        MODIFIED: 0,
+        DELETED: 0,
+        OPENED: 0
+    };
+
+    allLogs.forEach(record => {
+
+        const type = eventType(record.event);
+
+        if (counts[type] !== undefined) {
+            counts[type]++;
+        }
+
+    });
+
+
+    document.getElementById("countCreated").textContent = counts.CREATED;
+    document.getElementById("countModified").textContent = counts.MODIFIED;
+    document.getElementById("countDeleted").textContent = counts.DELETED;
+    document.getElementById("countOpened").textContent = counts.OPENED;
+
+    document.getElementById("overviewCreated").textContent = counts.CREATED;
+    document.getElementById("overviewModified").textContent = counts.MODIFIED;
+    document.getElementById("overviewDeleted").textContent = counts.DELETED;
+    document.getElementById("overviewOpened").textContent = counts.OPENED;
+
+
+    renderActivity(allLogs.slice(-8).reverse(), "recentActivity");
+
+    filterLogs();
+
+}
+
+
+/* CREATE ACTIVITY ELEMENTS SAFELY */
+
+function createActivityElement(record) {
+
+    const type = eventType(record.event);
+
+    const row = document.createElement("div");
+    row.className = "activity-row";
+
+    const icon = document.createElement("div");
+    icon.className = "event-icon event-" + type.toLowerCase();
+    icon.textContent = eventIcon(type);
+
+    const info = document.createElement("div");
+    info.className = "event-info";
+
+    const name = document.createElement("div");
+    name.className = "event-name";
+    name.textContent = record.event;
+
+    const path = document.createElement("div");
+    path.className = "event-path";
+    path.textContent = record.path;
+
+    const time = document.createElement("div");
+    time.className = "event-time";
+    time.textContent = record.time;
+
+    info.appendChild(name);
+    info.appendChild(path);
+
+    row.appendChild(icon);
+    row.appendChild(info);
+    row.appendChild(time);
+
+    return row;
+
+}
+
+
+/* RENDER ACTIVITY */
+
+function renderActivity(records, elementId) {
+
+    const container = document.getElementById(elementId);
+
+    container.replaceChildren();
+
+    if (records.length === 0) {
+
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "No matching activity records found.";
+
+        container.appendChild(empty);
+
+        return;
+
+    }
+
+    records.forEach(record => {
+
+        container.appendChild(
+            createActivityElement(record)
+        );
+
+    });
+
+}
+
+
+/* SEARCH AND FILTER */
+
+function filterLogs() {
+
+    const search = document.getElementById("searchInput").value.toLowerCase();
+
+    const selected = document.getElementById("eventFilter").value;
+
+    const filtered = allLogs.filter(record => {
+
+        const matchesSearch =
+            record.path.toLowerCase().includes(search) ||
+            record.event.toLowerCase().includes(search) ||
+            record.time.toLowerCase().includes(search);
+
+        const matchesEvent =
+            selected === "ALL" ||
+            eventType(record.event) === selected;
+
+        return matchesSearch && matchesEvent;
+
+    });
+
+    renderActivity(filtered.slice().reverse(), "activityList");
+
+}
+
+
+document.getElementById("searchInput").addEventListener(
+    "input",
+    filterLogs
+);
+
+document.getElementById("eventFilter").addEventListener(
+    "change",
+    filterLogs
+);
+
+
+/* CSV EXPORT */
+
+function exportCSV() {
+
+    const search = document.getElementById("searchInput").value.toLowerCase();
+
+    const selected = document.getElementById("eventFilter").value;
+
+    const filtered = allLogs.filter(record => {
+
+        const matchesSearch =
+            record.path.toLowerCase().includes(search) ||
+            record.event.toLowerCase().includes(search) ||
+            record.time.toLowerCase().includes(search);
+
+        const matchesEvent =
+            selected === "ALL" ||
+            eventType(record.event) === selected;
+
+        return matchesSearch && matchesEvent;
+
+    });
+
+
+    if (filtered.length === 0) {
+        alert("No activity records available to export.");
+        return;
+    }
+
+
+    const escapeCSV = value =>
+        '"' + String(value).replace(/"/g, '""') + '"';
+
+    let csv = "Timestamp,Event,File Path\n";
+
+    filtered.forEach(record => {
+
+        csv += [
+            escapeCSV(record.time),
+            escapeCSV(record.event),
+            escapeCSV(record.path)
+        ].join(",") + "\n";
+
+    });
+
+
+    const blob = new Blob(
+        [csv],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "ember_activity_logs.csv";
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    URL.revokeObjectURL(url);
+
+}
+
+
+/* REFRESH */
+
+async function refreshAll() {
+
+    await Promise.all([
+        loadDisk(),
+        loadLogs()
+    ]);
+
+}
+
+
+/* AUTOMATIC UPDATES */
+
+refreshAll();
+
+setInterval(loadDisk, 10000);
+
+setInterval(loadLogs, 5000);
+
+</script>
+
+</body>
+</html>

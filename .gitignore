@@ -1,0 +1,17 @@
+# Compiled programs
+disk_analyzer
+folder_analyzer
+file_monitor
+file_open_monitor
+
+# Activity logs
+activity_log.txt
+open_activity_log.txt
+
+# Backup files
+index_backup.html
+
+# Temporary files
+*.o
+*.out
+*.tmp
